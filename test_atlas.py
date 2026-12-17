@@ -1,3 +1,4 @@
+import json
 import unittest
 from datetime import date
 
@@ -35,3 +36,23 @@ class EvidenceTests(unittest.TestCase):
     def test_reversed_window_is_an_error(self):
         with self.assertRaises(ValueError):
             brief(date(2026, 12, 8), after=date(2026, 12, 14))
+
+    def test_export_keeps_only_in_window_sources(self):
+        end = date(2026, 12, 14)
+        start = date(2026, 12, 4)
+        data = json.loads(brief(end, "containment", after=start, as_json=True))
+        self.assertEqual(data["after"], "2026-12-04")
+        self.assertEqual(data["through"], "2026-12-14")
+        (row,) = data["observations"]
+        self.assertEqual(row["published"], "2026-12-08")
+        self.assertIn("077ly3k78h6261.pdf", row["source_url"])
+        self.assertEqual(row["page"], 2)
+        markdown = brief(end, "containment", after=start)
+        self.assertIn(row["summary"], markdown)
+        self.assertIn(row["source_url"], markdown)
+
+    def test_empty_export_preserves_filter(self):
+        day = date(2026, 12, 8)
+        data = json.loads(brief(day, "operations", as_json=True))
+        self.assertEqual(data["observations"], [])
+        self.assertEqual(data["category"], "operations")

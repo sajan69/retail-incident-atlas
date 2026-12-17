@@ -1,6 +1,8 @@
 """Build a dated Markdown brief from curated public disclosures."""
 
 import argparse
+import json
+from dataclasses import asdict, dataclass
 from datetime import date
 
 SOURCES = {
@@ -44,35 +46,74 @@ OBSERVATIONS = [
 ]
 
 
-def brief(
+@dataclass(frozen=True)
+class Evidence:
+    published: str
+    category: str
+    service: str
+    summary: str
+    source_url: str
+    page: int = 2
+
+
+def select(
     as_of: date, category: str | None = None, *, after: date | None = None
-) -> str:
+) -> list[Evidence]:
     if after and after > as_of:
         raise ValueError("--after cannot be later than --through")
-    window = f"after {after} through {as_of}" if after else f"through {as_of}"
-    lines = [
-        f"# Woolworths Group | Disclosures {window}",
-        "",
-        "Selected public statements by publication date. A service interruption alone does not establish data access or an attack path.",
-        "",
-    ]
+    rows = []
     for day, kind, service, claim in OBSERVATIONS:
         published = date.fromisoformat(day)
         if published > as_of or (after and published <= after):
             continue
         if category and kind != category:
             continue
+        rows.append(Evidence(day, kind, service, claim, SOURCES[day]))
+    return rows
+
+
+def brief(
+    as_of: date,
+    category: str | None = None,
+    *,
+    after: date | None = None,
+    as_json: bool = False,
+) -> str:
+    rows = select(as_of, category, after=after)
+    scope = "Selected public statements by publication date. A service interruption alone does not establish data access or an attack path."
+    if as_json:
+        return json.dumps(
+            {
+                "schema": "retail-incident-atlas/v1",
+                "publisher": "Woolworths Group",
+                "scope": scope,
+                "after": after.isoformat() if after else None,
+                "through": as_of.isoformat(),
+                "category": category,
+                "observations": [asdict(row) for row in rows],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    window = f"after {after} through {as_of}" if after else f"through {as_of}"
+    lines = [
+        f"# Woolworths Group | Disclosures {window}",
+        "",
+        scope,
+        "",
+    ]
+    for row in rows:
         lines.extend(
             [
-                f"## {day} · {service} ({kind})",
+                f"## {row.published} · {row.service} ({row.category})",
                 "",
-                claim,
+                row.summary,
                 "",
-                f"[Group disclosure, page 2]({SOURCES[day]}#page=2)",
+                f"[Group disclosure, page {row.page}]({row.source_url}#page={row.page})",
                 "",
             ]
         )
-    if len(lines) == 4:
+    if not rows:
         lines.append("No matching disclosures in this collection.")
     return "\n".join(lines)
 
@@ -88,8 +129,11 @@ if __name__ == "__main__":
         type=date.fromisoformat,
         help="Exclude disclosures on or before this date",
     )
+    parser.add_argument(
+        "--json", action="store_true", help="Emit a versioned evidence record"
+    )
     args = parser.parse_args()
     try:
-        print(brief(args.through, args.category, after=args.after))
+        print(brief(args.through, args.category, after=args.after, as_json=args.json))
     except ValueError as error:
         parser.error(str(error))
