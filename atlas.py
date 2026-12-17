@@ -44,15 +44,23 @@ OBSERVATIONS = [
 ]
 
 
-def brief(as_of: date, category: str | None = None) -> str:
+def brief(
+    as_of: date, category: str | None = None, *, after: date | None = None
+) -> str:
+    if after and after > as_of:
+        raise ValueError("--after cannot be later than --through")
+    window = f"after {after} through {as_of}" if after else f"through {as_of}"
     lines = [
-        f"# Woolworths Group | Disclosures through {as_of}",
+        f"# Woolworths Group | Disclosures {window}",
         "",
         "Selected public statements by publication date. A service interruption alone does not establish data access or an attack path.",
         "",
     ]
     for day, kind, service, claim in OBSERVATIONS:
-        if date.fromisoformat(day) > as_of or (category and kind != category):
+        published = date.fromisoformat(day)
+        if published > as_of or (after and published <= after):
+            continue
+        if category and kind != category:
             continue
         lines.extend(
             [
@@ -75,5 +83,13 @@ if __name__ == "__main__":
         "--through", type=date.fromisoformat, default=date.fromisoformat(max(SOURCES))
     )
     parser.add_argument("--category", choices=sorted({row[1] for row in OBSERVATIONS}))
+    parser.add_argument(
+        "--after",
+        type=date.fromisoformat,
+        help="Exclude disclosures on or before this date",
+    )
     args = parser.parse_args()
-    print(brief(args.through, args.category))
+    try:
+        print(brief(args.through, args.category, after=args.after))
+    except ValueError as error:
+        parser.error(str(error))
