@@ -23,6 +23,7 @@ with TemporaryDirectory() as d, sync_playwright() as p:
             assert page.evaluate("document.documentElement.scrollWidth") <= w
             with page.expect_download() as download:
                 page.locator("[download]").click()
+            assert download.value.suggested_filename == f"{day}.md"
             assert download.value.path().read_text() == brief(date.fromisoformat(day))
             page.locator("td a").first.press("Enter")
             assert page.locator("article:target").count() == 1

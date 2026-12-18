@@ -1,6 +1,7 @@
 """Generate a linked set of self-contained disclosure snapshots."""
 
 import argparse
+from base64 import b64encode
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -14,7 +15,10 @@ def filename(day: str) -> str:
 
 
 def snapshot(day: str) -> str:
-    rows = select(date.fromisoformat(day))
+    cutoff = date.fromisoformat(day)
+    rows = select(cutoff)
+    # Local files may have distinct origins. Keep the download in this page.
+    payload = b64encode(brief(cutoff).encode("utf-8")).decode("ascii")
     links = []
     for cutoff in sorted(SOURCES):
         current = ' aria-current="page"' if cutoff == day else ""
@@ -44,7 +48,7 @@ def snapshot(day: str) -> str:
     <header><small>RETAIL INCIDENT ATLAS　/　DEC 2026</small>
     <h1>Woolworths Group</h1>Independent review of public disclosures</header>
     <nav aria-label="Published through"><strong>Published through</strong>{"".join(links)}
-    <a download href="{day}.md">Save brief ↓</a></nav>
+    <a download="{day}.md" href="data:text/markdown;charset=utf-8;base64,{payload}">Save brief ↓</a></nav>
     <main><section><h2>Service impact</h2>
     <p>Select a date in the table to read the evidence. A shutdown alone does not establish data access.</p>
     <table><caption>— Unknown in this selection · Historical reports only</caption>
