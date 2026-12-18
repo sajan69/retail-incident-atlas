@@ -1,0 +1,151 @@
+body {
+  margin: 0 auto;
+  max-width: 1240px;
+  background: #faf7ee;
+  color: #182e38;
+  font: 16px/1.5 system-ui;
+  padding: 3vw;
+}
+header {
+  background: #102f39;
+  color: #fff;
+  padding: 2rem;
+  border-top: 7px solid #ff805b;
+}
+small {
+  font: bold 13px monospace;
+  letter-spacing: 0.09em;
+  color: #953619;
+}
+header small {
+  color: #ffc6a8;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  line-height: 1.1;
+  margin: 0.45rem 0;
+}
+h1 {
+  font-size: clamp(2rem, 6vw, 5rem);
+  letter-spacing: -0.045em;
+}
+h2 {
+  font-size: 2rem;
+}
+h3 {
+  font-size: 1.4rem;
+}
+nav,
+main {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+nav {
+  padding: 1rem 0;
+  border-bottom: 2px solid;
+  margin-bottom: 2rem;
+}
+a {
+  color: #005f61;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+nav a,
+td a {
+  display: inline-block;
+  padding: 0.6rem;
+  background: #d9ebe6;
+}
+nav a:last-child {
+  margin-left: auto;
+}
+[aria-current] {
+  background: #153541;
+  color: white;
+}
+main {
+  align-items: start;
+  gap: 4%;
+  flex-wrap: nowrap;
+}
+section:first-child {
+  width: 56%;
+}
+section + section {
+  flex: 1;
+}
+article {
+  border-left: 3px solid #becdc8;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+article:target {
+  background: #ffebc7;
+  border-color: #a13812;
+}
+:focus-visible {
+  outline: 3px solid #aa3912;
+  outline-offset: 2px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+td,
+th {
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px solid #acbdba;
+  text-align: center;
+}
+th:first-child {
+  text-align: left;
+}
+caption {
+  text-align: left;
+  padding: 1rem 0;
+  color: #445861;
+}
+@media (max-width: 1000px) {
+  main {
+    display: block;
+  }
+  section:first-child {
+    width: 100%;
+    margin-bottom: 3rem;
+  }
+}
+@media (max-width: 560px) {
+  header {
+    padding: 1rem;
+  }
+  nav strong {
+    width: 100%;
+  }
+  nav a {
+    padding: 0.55rem 0.4rem;
+  }
+  table {
+    font-size: 0.78rem;
+    table-layout: fixed;
+  }
+  th {
+    overflow-wrap: anywhere;
+  }
+  td a {
+    padding: 0.55rem 0.25rem;
+  }
+  thead th {
+    font-size: 0.71rem;
+  }
+  th:first-child {
+    width: 25%;
+  }
+  thead th:nth-child(3) {
+    width: 26%;
+  }
+}

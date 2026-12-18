@@ -28,3 +28,12 @@ jobs:
           lycheeVersion: v0.24.2
           args: --verbose --no-progress --exclude-all-private --max-retries 2 README.md disclosures.md impact.md
           fail: true
+      - run: npx --yes prettier@3.10.3 --check README.md atlas.css
+      - run: python -m pip install playwright==1.66.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python browser_check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: atlas-*.png
+          retention-days: 7

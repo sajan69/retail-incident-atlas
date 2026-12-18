@@ -22,6 +22,12 @@ CI runs the example and tests for date boundaries, missing evidence and separati
 
 Run `python atlas.py --json --after 2026-12-04 --through 2026-12-14 --category containment > handover.json` to export the 8 December observation. The `retail-incident-atlas/v1` record includes the publisher, scope, exclusive lower and inclusive upper dates, category and observations. Each summary carries its publication date, service, category, PDF URL and one-based page. Null filters are unrestricted. An empty array means no matches in this collection, not proof that nothing happened.
 
+## Offline dashboard
+
+Run `python dashboard.py report` with a new directory name and open `report/index.html`. Choose a publication cutoff, follow a matrix date to its timeline entry or save the matching Markdown brief. Keep the folder together. Only opening a source PDF needs network access. The snapshots use the same selector and service mapping as the command line.
+
+For browser checks install `playwright==1.66.0` with pip, run `python -m playwright install chromium`, then `python browser_check.py`. This writes two viewport screenshots in the working directory.
+
 ## Service impact matrix
 
 Run `python impact.py --through 2026-12-08 > impact.md` for a dated Markdown table. Add `--after 2026-12-04` to isolate the next announcement. Each date links to a PDF page. Read the evidence notes below the table for qualifiers.
