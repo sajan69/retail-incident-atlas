@@ -21,3 +21,9 @@ CI runs the example and tests for date boundaries, missing evidence and separati
 ## Evidence export
 
 Run `python atlas.py --json --after 2026-12-04 --through 2026-12-14 --category containment > handover.json` to export the 8 December observation. The `retail-incident-atlas/v1` record includes the publisher, scope, exclusive lower and inclusive upper dates, category and observations. Each summary carries its publication date, service, category, PDF URL and one-based page. Null filters are unrestricted. An empty array means no matches in this collection, not proof that nothing happened.
+
+## Checking citations
+
+Run `python atlas.py > disclosures.md` and then `lychee --verbose --no-progress --exclude-all-private --max-retries 2 README.md disclosures.md` with Lychee 0.24.2. CI checks both documents, including repeated references to the same PDF. A network refusal leaves the link unverified and fails the check. A successful response cannot verify the cited page or the interpretation of its contents.
+
+The [offline citation test](test_sources.py) compares the full Markdown citation counts with the JSON observations and checks that every listed publication is represented.
