@@ -149,3 +149,15 @@ caption {
     width: 26%;
   }
 }
+
+thead abbr {
+  display: none;
+}
+@media (max-width: 560px) {
+  thead span {
+    display: none;
+  }
+  thead abbr {
+    display: inline;
+  }
+}

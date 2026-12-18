@@ -52,7 +52,7 @@ def snapshot(day: str) -> str:
     <main><section><h2>Service impact</h2>
     <p>Select a date in the table to read the evidence. A shutdown alone does not establish data access.</p>
     <table><caption>— Unknown in this selection · Historical reports only</caption>
-    <thead><tr><th>Service</th><th>Data access</th><th>Containment</th><th>Operations</th></tr></thead>
+    <thead><tr><th>Service</th><th>Data access</th><th>Containment</th><th aria-label="Operations"><span>Operations</span><abbr title="Operations">Ops</abbr></th></tr></thead>
     <tbody>{"".join(table)}</tbody></table></section>
     <section><h2>Disclosure timeline</h2>{"".join(notes)}</section></main></html>"""
 

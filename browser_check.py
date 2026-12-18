@@ -21,6 +21,8 @@ with TemporaryDirectory() as d, sync_playwright() as p:
                 select(date.fromisoformat(day))
             )
             assert page.evaluate("document.documentElement.scrollWidth") <= w
+            heading = page.get_by_role("columnheader", name="Operations")
+            assert heading.inner_text() == ("Ops" if w == 375 else "Operations")
             with page.expect_download() as download:
                 page.locator("[download]").click()
             assert download.value.suggested_filename == f"{day}.md"
