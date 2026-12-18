@@ -18,3 +18,11 @@ jobs:
       - run: ruff check .
       - run: python -m unittest -v
       - run: python atlas.py --through 2026-12-08
+      - name: Render every citation for link validation
+        run: python atlas.py > disclosures.md
+      - name: Check documentation and disclosure links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          lycheeVersion: v0.24.2
+          args: --verbose --no-progress --exclude-all-private --max-retries 2 README.md disclosures.md
+          fail: true
