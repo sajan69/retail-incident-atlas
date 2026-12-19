@@ -39,3 +39,16 @@ The [service mapping](impact.py) expands named shutdowns but keeps group updates
 Run `python atlas.py > disclosures.md`, `python impact.py > impact.md` and then `lychee --verbose --no-progress --exclude-all-private --max-retries 2 README.md disclosures.md impact.md` with Lychee 0.24.2. CI checks all three documents, including repeated references to the same PDF. A network refusal leaves the link unverified and fails the check. A successful response cannot verify the cited page or the interpretation of its contents.
 
 The [offline citation test](test_sources.py) compares the full Markdown citation counts with the JSON observations and checks that every listed publication is represented.
+
+## Synthetic briefing exercise
+
+Run `python tabletop.py > cases.json` to inspect every decision and supporting access citation. The [exercise](tabletop.py) asks whether a dated brief supports a data access claim for each of nine services at four cutoffs. The fixed grid includes services before their first mention. The hand-labelled reference treats only the customer database as supported from 4 December onward. All other cases are unknown.
+
+Python 3.12.16, 36 synthetic questions on the same five curated observations:
+
+| Rule                                | Supported correctly | Unsupported claim | Correctly withheld | Missed support |
+| ----------------------------------- | ------------------: | ----------------: | -----------------: | -------------: |
+| Treat any service mention as access |                   4 |                21 |                 11 |              0 |
+| Require an access observation       |                   4 |                 0 |                 32 |              0 |
+
+For example, the 8 December BIG W online shutdown supports a containment entry. Calling that entry data access would overstate the evidence. The baseline deliberately makes this mistake. The four positives repeat one disclosure; these are dependent checks of a manually tagged collection, not an estimate of breach detection accuracy. An incorrect tag can still spread to several services. A separate fault injection test demonstrates this failure without modifying the case study.
