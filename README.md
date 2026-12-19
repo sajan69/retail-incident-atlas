@@ -18,6 +18,21 @@ The offline renderer filters manually classified observations by inclusive publi
 
 CI runs the example and tests for date boundaries, missing evidence and separation of containment from access. For the same style checks, install Ruff 0.17.7 and run `ruff format --check .` and `ruff check .`.
 
+## Analyst brief · 16 December 2026
+
+The strongest evidence for data access in these four announcements concerns the customer database. The wider list of brands describes service interruptions. It is not a list of confirmed data breaches.
+
+| Publication                                                                                                                           | What changed in the briefing                                                                                                        | Limit on interpretation                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [4 Dec](https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/3163316.pdf#page=2)                       | Woolworths reported unauthorised access to customer data and restricted access to Everyday Rewards.                                 | About 14 million Australian records describes the database, not a verified count of affected people. |
+| [8 Dec](https://announcements.asx.com.au/asxpdf/20261208/pdf/077ly3k78h6261.pdf#page=2)                                               | The group described temporary online shopping and rewards shutdowns across Woolworths Australia and New Zealand, BIG W and MILKRUN. | Isolation is a response action. It does not establish access to each service's data.                 |
+| [14 Dec](https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf#page=2)                                              | Distribution and store operations were disrupted while stores continued trading and eCommerce remained closed.                      | A store can be open while supply is disrupted.                                                       |
+| [16 Dec](https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/16-december-asx-announcement.pdf#page=2) | The CEO described cancelled orders and missing stock on shelves.                                                                    | These customer impacts do not identify the initial entry point or the actor.                         |
+
+**Example handover:** A reader asking about BIG W on 8 December can report the online shutdown. To report customer data access specifically at BIG W, the reader would need separate evidence linking that service to the accessed data. Leave the access cell unknown.
+
+This is a historical reconstruction. The dates are publication dates, not incident start times. The [selector](atlas.py) filters manually summarised statements before the matrix expands their service scope. The [dashboard](dashboard.py) renders that same selection with local navigation and embedded downloads. It does not fetch updates, inspect systems or verify the publisher's account independently.
+
 ## Evidence export
 
 Run `python atlas.py --json --after 2026-12-04 --through 2026-12-14 --category containment > handover.json` to export the 8 December observation. The `retail-incident-atlas/v1` record includes the publisher, scope, exclusive lower and inclusive upper dates, category and observations. Each summary carries its publication date, service, category, PDF URL and one-based page. Null filters are unrestricted. An empty array means no matches in this collection, not proof that nothing happened.
